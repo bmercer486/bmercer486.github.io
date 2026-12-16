@@ -11,7 +11,9 @@ the live site is still the old Jekyll version, which skips this folder.
 2. Open **http://localhost:1313** in your browser.
 3. Leave the black window open while you look around. Close it (or press Ctrl+C) to stop.
 
-Hugo runs inside Ubuntu (WSL) because Windows Smart App Control blocks `hugo.exe`.
+`preview.cmd` works on both laptops. It uses `Tools\hugo\hugo.exe` in your user folder if
+that exists. Otherwise it runs Hugo inside Ubuntu (WSL), which is needed on the laptop where
+Windows Smart App Control blocks `hugo.exe`.
 
 ## Edit it
 

@@ -16,7 +16,9 @@ There are two sites in this repo:
 - `_prototype/`: the NEW site (Hugo + Blowfish theme). Not live yet. Jekyll
   skips folders starting with `_`, so pushing it does not publish it.
 
-All work is on `main`. There is no GitHub Actions workflow yet.
+Work happens on the `draft` branch, which is pushed to sync the owner's two
+laptops. Merge `draft` into `main` only when the owner says something is finished.
+There is no GitHub Actions workflow yet.
 
 ## Structure of the new site (`_prototype/`)
 
@@ -45,16 +47,24 @@ Keep it up to date when the structure changes.
 
 ## Previewing
 
-Double-click `_prototype/preview.cmd`, then open http://localhost:1313. Or, from
-the repo root in PowerShell:
+Double-click `_prototype/preview.cmd`, then open http://localhost:1313. It picks
+the right way to run Hugo (extended, v0.171.2) for each of the owner's two laptops:
+
+- If `%USERPROFILE%\Tools\hugo\hugo.exe` exists, it runs that directly.
+- Otherwise it runs Hugo inside WSL Ubuntu, at `~/.local/bin/hugo`. That laptop's
+  Windows Smart App Control blocks `hugo.exe`; leave that protection on.
+
+To run it from PowerShell instead, use the matching command, from the repo root:
+
+```powershell
+& "$HOME\Tools\hugo\hugo.exe" server --source _prototype --disableFastRender --bind 127.0.0.1 --baseURL http://localhost:1313/
+```
 
 ```powershell
 wsl -d Ubuntu --cd "$PWD\_prototype" -- bash -lc "hugo server --poll 700ms --disableFastRender --bind 0.0.0.0 --baseURL http://localhost:1313/"
 ```
 
-- Hugo (extended, v0.171.2) runs inside WSL Ubuntu at `~/.local/bin/hugo`.
-  Windows Smart App Control blocks `hugo.exe`; leave that protection on.
-- `--poll` is needed because WSL does not get file-change events from Windows folders.
+- `--poll` is needed with WSL because WSL does not get file-change events from Windows folders.
 - Edits to existing files reload by themselves. New files in `assets/`,
   `layouts/` or `static/` may need a server restart.
 - Do not delete `_prototype/public/` while the server runs; it serves from there.
@@ -67,6 +77,10 @@ wsl -d Ubuntu --cd "$PWD\_prototype" -- bash -lc "hugo server --poll 700ms --dis
 bundles a copy at
 `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe`.
 That copy can commit, but had no saved GitHub sign-in for pushing (Dec 2026).
+
+End every reply with a short reminder to push before ending the session, so the
+other laptop can pick up the work. Say so if there are uncommitted changes,
+since those need committing first.
 
 ## Decisions
 

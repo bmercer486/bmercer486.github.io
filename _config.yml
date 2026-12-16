@@ -16,3 +16,10 @@ defaults:
       path: ""
     values:
       layout: "page"
+
+# Keep project notes and Ruby files out of the published site
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

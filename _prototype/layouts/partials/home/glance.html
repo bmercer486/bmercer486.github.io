@@ -1,0 +1,26 @@
+{{/* Home layout C — "At a glance": compact photo + name row on top,
+     then bio on the left and a key-facts panel on the right. */}}
+<article class="bm-home">
+  <header class="bm-glance-head">
+    {{ partial "bm/photo.html" (dict "w" 132 "h" 132 "class" "bm-photo-round") }}
+    <div>
+      <h1 class="bm-name">{{ site.Params.Author.name }}</h1>
+      <p class="bm-headline">{{ site.Params.Author.headline | markdownify }}</p>
+      <div class="bm-links">{{ partialCached "author-links.html" . }}</div>
+    </div>
+  </header>
+  <div class="bm-glance">
+    <section class="prose dark:prose-invert bm-body">{{ .Content }}</section>
+    {{ with .Params.glance }}
+      <aside class="bm-facts">
+        <h2 class="bm-facts-title">At a glance</h2>
+        <dl>
+          {{ range . }}
+            <dt>{{ .label }}</dt>
+            <dd>{{ .text | markdownify }}</dd>
+          {{ end }}
+        </dl>
+      </aside>
+    {{ end }}
+  </div>
+</article>

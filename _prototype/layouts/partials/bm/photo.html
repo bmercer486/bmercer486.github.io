@@ -1,0 +1,15 @@
+{{/* Author photo, cropped and resized.
+     Call with: partial "bm/photo.html" (dict "w" 300 "h" 355 "anchor" "Top" "image" "img/headshot-home.jpg" "class" "...")
+       w, h   : displayed size in pixels
+       anchor : which part of the photo to keep when cropping: Top, Center, Bottom
+       image  : photo file under assets/ (default: the author image from languages.en.toml) */}}
+{{ $w := .w | default 320 }}
+{{ $h := .h | default $w }}
+{{ $anchor := .anchor | default "Center" }}
+{{ with .image | default site.Params.Author.image }}
+  {{ with resources.Get . }}
+    {{ $img := .Fill (printf "%dx%d %s q90" (mul $w 2) (mul $h 2) $anchor) }}
+    <img class="{{ $.class }}" src="{{ $img.RelPermalink }}" width="{{ $w }}" height="{{ $h }}"
+      alt="{{ site.Params.Author.name }}" loading="eager" fetchpriority="high">
+  {{ end }}
+{{ end }}

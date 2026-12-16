@@ -1,0 +1,25 @@
+# -- Site settings --
+# You rarely need to touch this file.
+
+theme = "blowfish"
+baseURL = "https://bmercer486.github.io/"
+defaultContentLanguage = "en"
+
+enableRobotsTXT = true
+summaryLength = 0
+buildDrafts = false
+buildFuture = false
+enableEmoji = true
+
+[pagination]
+  pagerSize = 100
+
+[imaging]
+  anchor = 'Center'
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON powers the search box

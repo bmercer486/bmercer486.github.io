@@ -1,0 +1,26 @@
+# -- Your name, photo, short bio and links --
+# These show on the home page profile and in the footer.
+
+locale = "en"
+label = "English"
+weight = 1
+title = "Brian Mercer"
+
+[params]
+  dateFormat = "2 January 2006"
+  description = "Computational solid mechanics and engineering education"
+  copyright = "© Brian Mercer"
+
+[params.author]
+  name = "Brian Mercer"
+  image = "img/headshot.jpg"
+  headline = "Computational solid mechanics · Engineering education"
+  # Icon links shown under your name. Lines starting with # are hidden;
+  # remove the # (and fill in the URL) to show one.
+  links = [
+    { linkedin = "https://www.linkedin.com/in/mercerbrian/" },
+    { google-scholar = "https://scholar.google.com/citations?user=l_52CLAAAAAJ&hl=en" },
+    # { link = "https://www.tue.nl/REPLACE-ME" },
+    # { orcid = "https://orcid.org/REPLACE-ME" },
+    # { github = "https://github.com/bmercer486" },
+  ]

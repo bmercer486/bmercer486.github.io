@@ -1,0 +1,63 @@
+# -- Look and behaviour --
+# Full list of options: https://blowfish.page/docs/configuration/#theme-parameters
+
+colorScheme = "navy"          # our custom scheme: assets/css/schemes/navy.css
+defaultAppearance = "light"   # light or dark
+autoSwitchAppearance = true   # follow the visitor's system light/dark setting
+
+enableSearch = true
+enableCodeCopy = true
+disableTextInHeader = true  # hide the site name in the top bar (we use a "Home" menu item instead)
+mainSections = ["posts"]      # what counts as "recent" on the home page
+highlightCurrentMenuArea = true  # underline the menu item for the page you are on
+
+[header]
+  layout = "fixed-fill-blur"  # basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "split"          # our layouts: sidebar, split, glance  (theme: profile, page, hero, card, background)
+  showRecent = false          # set true to list latest blog posts on the home page
+  showRecentItems = 3
+  showMoreLink = true
+  showMoreLinkDest = "/posts/"
+  cardView = false
+
+[article]
+  showDate = true
+  showAuthor = false
+  showHero = true
+  heroStyle = "basic"
+  showBreadcrumbs = true
+  showDraftLabel = true
+  showHeadingAnchors = true
+  showPagination = true
+  showReadingTime = true
+  showTableOfContents = false
+  showTaxonomies = true
+  showWordCount = false
+  showZenMode = false
+
+[list]
+  showHero = false
+  showBreadcrumbs = false
+  showSummary = true
+  showCards = false
+  groupByYear = true
+  cardView = false
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]
+
+[taxonomy]
+  showTermCount = true
+
+[term]
+  showTableOfContents = false
+  groupByYear = false

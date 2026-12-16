@@ -1,0 +1,10 @@
+{{/* Home layout A — "Sidebar": photo, name and links in a left column; bio on the right. */}}
+<article class="bm-home bm-sidebar">
+  <aside class="bm-sidebar-card">
+    {{ partial "bm/photo.html" (dict "w" 240 "h" 300 "class" "bm-photo-rect") }}
+    <h1 class="bm-name">{{ site.Params.Author.name }}</h1>
+    <p class="bm-headline">{{ site.Params.Author.headline | markdownify }}</p>
+    <div class="bm-links">{{ partialCached "author-links.html" . }}</div>
+  </aside>
+  <section class="prose dark:prose-invert bm-body">{{ .Content }}</section>
+</article>

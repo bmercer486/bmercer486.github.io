@@ -1,0 +1,94 @@
+{{/*
+  Embedded PDF viewer (works on desktop and phones).
+  Usage in a page:   {{< pdf src="/files/cv.pdf" >}}
+  Uses Mozilla PDF.js from static/lib/pdfjs/.
+*/}}
+{{ $src := .Get "src" }}
+{{ $id := printf "pdfv-%d" .Ordinal }}
+<div class="pdfv not-prose" id="{{ $id }}" data-src="{{ $src }}">
+  <div class="pdfv-bar">
+    <div class="pdfv-group">
+      <button type="button" data-act="out" aria-label="Zoom out">−</button>
+      <span class="pdfv-zoom">100%</span>
+      <button type="button" data-act="in" aria-label="Zoom in">+</button>
+      <button type="button" data-act="fit" aria-label="Fit to width">Fit</button>
+    </div>
+    <span class="pdfv-pages"></span>
+    <div class="pdfv-group">
+      <a href="{{ $src }}" target="_blank" rel="noopener">Open</a>
+      <a href="{{ $src }}" download>Download</a>
+    </div>
+  </div>
+  <div class="pdfv-scroll"><div class="pdfv-pagesbox"></div></div>
+  <noscript><p><a href="{{ $src }}">Download the PDF</a></p></noscript>
+</div>
+
+<script type="module">
+  import * as pdfjs from "{{ "lib/pdfjs/pdf.min.mjs" | relURL }}";
+  pdfjs.GlobalWorkerOptions.workerSrc = "{{ "lib/pdfjs/pdf.worker.min.mjs" | relURL }}";
+
+  const root = document.getElementById("{{ $id }}");
+  const scroller = root.querySelector(".pdfv-scroll");
+  const box = root.querySelector(".pdfv-pagesbox");
+  const zoomLabel = root.querySelector(".pdfv-zoom");
+  let pdf, zoom = 1, fitMode = true, renderToken = 0;
+
+  const fitWidth = async () => {
+    const page = await pdf.getPage(1);
+    const w = page.getViewport({ scale: 1 }).width;
+    return (scroller.clientWidth - 24) / w;
+  };
+
+  async function render() {
+    const token = ++renderToken;
+    if (fitMode) zoom = await fitWidth();
+    zoomLabel.textContent = Math.round(zoom * 100) + "%";
+    const dpr = window.devicePixelRatio || 1;
+    const frag = document.createDocumentFragment();
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      if (token !== renderToken) return;           // a newer render started
+      const vp = page.getViewport({ scale: zoom });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(vp.width * dpr);
+      canvas.height = Math.floor(vp.height * dpr);
+      canvas.style.width = Math.floor(vp.width) + "px";
+      canvas.style.height = Math.floor(vp.height) + "px";
+      await page.render({
+        canvasContext: canvas.getContext("2d"),
+        viewport: vp,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+      }).promise;
+      frag.appendChild(canvas);
+    }
+    if (token === renderToken) box.replaceChildren(frag);
+  }
+
+  root.querySelector(".pdfv-bar").addEventListener("click", (e) => {
+    const act = e.target.dataset?.act;
+    if (!act) return;
+    if (act === "in")  { fitMode = false; zoom = Math.min(zoom * 1.25, 4); }
+    if (act === "out") { fitMode = false; zoom = Math.max(zoom / 1.25, 0.25); }
+    if (act === "fit") { fitMode = true; }
+    render();
+  });
+
+  let lastW = 0, t;
+  new ResizeObserver(() => {
+    if (!pdf || !fitMode || scroller.clientWidth === lastW) return;
+    lastW = scroller.clientWidth;
+    clearTimeout(t); t = setTimeout(render, 150);
+  }).observe(scroller);
+
+  try {
+    pdf = await pdfjs.getDocument(root.dataset.src).promise;
+    root.querySelector(".pdfv-pages").textContent =
+      pdf.numPages + (pdf.numPages === 1 ? " page" : " pages");
+    lastW = scroller.clientWidth;
+    render();
+  } catch (err) {
+    box.innerHTML = '<p class="pdfv-err">Could not display the PDF here. ' +
+      '<a href="' + root.dataset.src + '">Download it instead.</a></p>';
+    console.error(err);
+  }
+</script>

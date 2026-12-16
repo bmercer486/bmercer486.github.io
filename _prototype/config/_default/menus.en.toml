@@ -1,0 +1,35 @@
+# -- Navigation menu --
+# Each [[main]] block is one item in the top bar. Lower weight = further left.
+# pageRef is the folder name under content/.
+
+[[main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+[[main]]
+  name = "Research"
+  pageRef = "research"
+  weight = 10
+
+[[main]]
+  name = "Teaching"
+  pageRef = "teaching"
+  weight = 20
+
+[[main]]
+  name = "CV"
+  pageRef = "cv"
+  weight = 40
+
+[[main]]
+  name = "Personal"
+  pageRef = "personal"
+  weight = 50
+
+# Blog is hidden for now. To bring it back, uncomment these lines
+# and remove the "build:" lines in content/posts/_index.md.
+# [[main]]
+#   name = "Blog"
+#   pageRef = "posts"
+#   weight = 60

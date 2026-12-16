@@ -1,0 +1,55 @@
+/* Navy & slate colour scheme
+   Each line is a colour as "red, green, blue" (0-255).
+   50 = lightest ... 900 = darkest.
+   neutral   = backgrounds and body text (slate greys, slightly blue)
+   primary   = links, buttons, headings accents (navy)
+   secondary = small highlights (steel blue) */
+:root {
+  --color-neutral: 255, 255, 255;
+  /* Slate */
+  --color-neutral-50: 248, 250, 252;
+  --color-neutral-100: 241, 245, 249;
+  --color-neutral-200: 226, 232, 240;
+  --color-neutral-300: 203, 213, 225;
+  --color-neutral-400: 148, 163, 184;
+  --color-neutral-500: 100, 116, 139;
+  --color-neutral-600: 71, 85, 105;
+  --color-neutral-700: 51, 65, 85;
+  --color-neutral-800: 30, 41, 59;
+  --color-neutral-900: 15, 23, 42;
+  /* Navy */
+  --color-primary-50: 239, 244, 251;
+  --color-primary-100: 219, 229, 245;
+  --color-primary-200: 189, 207, 236;
+  --color-primary-300: 145, 174, 222;
+  --color-primary-400: 96, 134, 199;
+  --color-primary-500: 61, 100, 173;
+  --color-primary-600: 42, 76, 148;
+  --color-primary-700: 31, 59, 120;
+  --color-primary-800: 23, 44, 92;
+  --color-primary-900: 15, 29, 64;
+  /* Steel blue */
+  --color-secondary-50: 240, 247, 252;
+  --color-secondary-100: 222, 238, 249;
+  --color-secondary-200: 189, 221, 242;
+  --color-secondary-300: 141, 196, 232;
+  --color-secondary-400: 86, 164, 216;
+  --color-secondary-500: 52, 136, 196;
+  --color-secondary-600: 37, 110, 167;
+  --color-secondary-700: 31, 88, 135;
+  --color-secondary-800: 28, 72, 110;
+  --color-secondary-900: 25, 59, 89;
+}
+
+/* Dark mode only: a neutral slate-grey background instead of dark blue.
+   (800 = page background, 900 = darkest panels, 700/600 = borders/cards) */
+html.dark {
+  --color-neutral-500: 113, 120, 130;
+  --color-neutral-600: 82, 88, 97;
+  --color-neutral-700: 60, 65, 73;
+  --color-neutral-800: 40, 44, 50;
+  --color-neutral-900: 27, 30, 34;
+  /* lighter navy for buttons so they stand out on grey */
+  --color-primary-800: 42, 76, 148;
+  --color-primary-700: 61, 100, 173;
+}

@@ -1,0 +1,4 @@
+# Files Hugo generates (rebuilt automatically)
+/_prototype/public/
+/_prototype/resources/
+.hugo_build.lock

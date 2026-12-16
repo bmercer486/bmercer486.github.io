@@ -1,0 +1,11 @@
+{{/* Home layout "split": name, links and bio on the left, portrait on the right. */}}
+<article class="bm-home">
+  <div class="bm-split">
+    <div class="bm-split-text">
+      <h1 class="bm-name bm-name-lg">{{ site.Params.Author.name }}</h1>
+      <div class="bm-links">{{ partialCached "author-links.html" . }}</div>
+      <section class="prose dark:prose-invert bm-body">{{ .Content }}</section>
+    </div>
+    {{ partial "bm/photo.html" (dict "w" 300 "h" 355 "anchor" "Top" "image" "img/headshot-home.jpg" "class" "bm-photo-rect bm-photo-split") }}
+  </div>
+</article>
